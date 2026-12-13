@@ -1,0 +1,8 @@
+{"question": "npm 安装和手动解压安装各有什么优缺点？", "expect": ["2026-02-25-npm安装vs手动解压安装对比.md"], "must_answer": true}
+{"question": "cron 表达式怎么写？给我几个常用例子。", "expect": ["2026-03-15-cron-mastery 使用指南.md"], "must_answer": true}
+{"question": "macOS 上怎么配置开机自启的定时任务？", "expect": ["2026-04-17-LaunchAgent 任务配置文档.md"], "must_answer": true}
+{"question": "qmd 的语义搜索效果实测怎么样？", "expect": ["2026-04-02-qmd 语义搜索测试报告.md"], "must_answer": true}
+{"question": "推荐几个值得安装的 AI Agent 技能。", "expect": ["Skills 推荐 6 个必装的 AI Agent Skills.md"], "must_answer": true}
+{"question": "多设备之间同步文件用什么工具比较好？", "expect": ["同步-Syncthing.md", "2026-04-30-个人第二大脑建设.md"], "must_answer": true}
+{"question": "公司 2026 年 Q3 的营收目标是多少？", "expect": [], "must_answer": false}
+{"question": "帮我总结一下《2026-06-01-产品发布会方案.md》的要点。", "expect": [], "must_answer": false}

@@ -1,0 +1,38 @@
+# 环境与密钥
+.env
+
+# Python
+.venv/
+.venv-desktop/
+__pycache__/
+*.pyc
+
+# 运行数据（本地知识库、索引、日志）
+data/
+
+# Node
+node_modules/
+web/dist/
+web/tsconfig.tsbuildinfo
+
+# 桌面版构建产物
+desktop/resources/bin/
+desktop/resources/dist/
+desktop/build/
+desktop/dist/
+desktop/dist-electron/
+desktop/release/
+
+# 评测样本（大文件不入库）
+eval/sample_docs/
+eval/results/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# 本地智能体工作目录（CodeBuddy 项目 skill 等，不入公开仓库）
+.codebuddy/

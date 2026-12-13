@@ -1,0 +1,42 @@
+appId: com.jiansuo.desktop
+productName: FingertipR
+directories:
+  output: release
+files:
+  - dist-electron/**/*
+  - package.json
+extraResources:
+  # PyInstaller 冻结的 sidecar（构建产物 desktop/dist/backend/）
+  - from: dist/backend
+    to: backend
+  # 前端静态产物（构建时由 web/dist 复制到 desktop/resources/dist；sidecar 打包态托管此目录）
+  - from: resources/dist
+    to: dist
+  # officecli 渲染后端（按平台下载，版本 pin 见 .github/workflows/desktop-release.yml）
+  - from: resources/bin
+    to: bin
+  # 智能体 Skill 模板（设置页「智能体接入」安装提示词内联，_skill_template() 读取）
+  - from: resources/skill
+    to: skill
+asar: true
+
+# ---------- Windows ----------
+win:
+  target: nsis
+nsis:
+  oneClick: false          # 允许用户选安装目录
+  perMachine: false        # per-user 安装，免管理员权限
+  allowToChangeInstallationDirectory: true
+  shortcutName: FingertipR
+
+# ---------- macOS ----------
+# 暂不签名不公证（自用/开源分发）：构建时经 CSC_IDENTITY_AUTO_DISCOVERY=false 关闭证书发现；
+# 后期申请 Apple 证书后在此补 hardenedRuntime/notarize 并移除该环境变量。
+# Intel Mac 需把 arch 改成 [x64]（或 [arm64, x64]）并同步 CI 的 officecli 资产名。
+mac:
+  target:
+    target: dmg
+    arch: [arm64]
+  category: public.app-category.productivity
+dmg:
+  writeUpdateInfo: false

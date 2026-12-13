@@ -1,0 +1,91 @@
+# FingertipR 桌面版打包流水线（Windows NSIS + macOS dmg）
+# 触发：打 tag v* 或手动 workflow_dispatch。产物：安装包上传 GitHub Release。
+# officecli 版本按平台实测固定（与 desktop/backend/render_office.py 注释一致），升级先改这里。
+name: desktop-release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            officecli_version: "1.0.146"
+            officecli_asset: "officecli-win-x64.exe"
+            officecli_bin: "officecli.exe"
+            venv_python: ".venv-desktop/Scripts/python.exe"
+            venv_pip: ".venv-desktop/Scripts/pip.exe"
+            server_bin: "desktop/dist/backend/jiansuo-server.exe"
+            artifact: "desktop/release/*.exe"
+          - os: macos-14          # Apple Silicon
+            officecli_version: "1.0.150"
+            officecli_asset: "officecli-mac-arm64"
+            officecli_bin: "officecli"
+            venv_python: ".venv-desktop/bin/python"
+            venv_pip: ".venv-desktop/bin/pip"
+            server_bin: "desktop/dist/backend/jiansuo-server"
+            artifact: "desktop/release/*.dmg"
+    runs-on: ${{ matrix.os }}
+    env:
+      # 不签名不公证：跳过证书发现，electron-builder 走 ad-hoc 签名
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: 构建前端
+        shell: bash
+        run: |
+          cd web
+          npm ci
+          npm run build
+          mkdir -p ../desktop/resources/dist
+          cp -R dist/* ../desktop/resources/dist/
+
+      - name: 安装 sidecar 依赖并冻结（PyInstaller）
+        shell: bash
+        run: |
+          python -m venv .venv-desktop
+          "${{ matrix.venv_pip }}" install -r desktop/backend/requirements-desktop.txt pyinstaller
+          "${{ matrix.venv_python }}" -m PyInstaller desktop/backend/jiansuo.spec \
+            --distpath desktop/dist --workpath desktop/build --noconfirm
+
+      - name: 冒烟：冻结产物 --mcp 模式（MCP 握手回归）
+        shell: bash
+        run: "${{ matrix.venv_python }}" eval/_smoke_mcp_frozen.py "${{ matrix.server_bin }}"
+
+      - name: 下载 officecli（版本 pin + 校验存在性）
+        shell: bash
+        run: |
+          url="https://github.com/iOfficeAI/OfficeCLI/releases/download/v${{ matrix.officecli_version }}/${{ matrix.officecli_asset }}"
+          mkdir -p desktop/resources/bin
+          curl -fL "$url" -o "desktop/resources/bin/${{ matrix.officecli_bin }}"
+          chmod +x "desktop/resources/bin/${{ matrix.officecli_bin }}" 2>/dev/null || true
+          size=$(wc -c < "desktop/resources/bin/${{ matrix.officecli_bin }}")
+          if [ "$size" -lt 10485760 ]; then echo "officecli 下载异常（$size 字节）"; exit 1; fi
+
+      - name: 打安装包（electron-builder 按当前平台出 nsis / dmg）
+        shell: bash
+        run: |
+          cd desktop
+          npm ci
+          npm run build:electron
+          npx electron-builder
+
+      - name: 上传 Release
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          files: ${{ matrix.artifact }}

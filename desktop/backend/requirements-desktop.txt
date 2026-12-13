@@ -1,0 +1,19 @@
+# FingertipR sidecar 依赖（桌面版）：无 torch/transformers/qdrant-client（远程向量 + sqlite-vec）
+# 版本与主项目 config/requirements.txt 对齐的部分不漂移；sqlite-vec 为桌面版新增
+fastapi==0.141.1
+uvicorn==0.52.4
+httpx>=0.27
+pydantic>=2
+pypdf
+cryptography  # pypdf 读取 AES 加密 PDF 的必需依赖（缺了报 "cryptography>=3.1 is required for AES algorithm"）
+pymupdf
+python-docx
+openpyxl
+python-pptx
+pillow
+watchdog
+python-dotenv
+numpy
+sqlite-vec==0.1.9
+send2trash==1.8.3
+mcp==2.3.0  # 智能体接入（--mcp stdio 模式）；2.x API 与 1.x 不兼容，pin 死

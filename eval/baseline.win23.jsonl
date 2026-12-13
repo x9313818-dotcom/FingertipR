@@ -1,0 +1,23 @@
+{"query": "npm 安装和手动解压安装有什么区别", "expect": ["2026-02-25-npm安装vs手动解压安装对比.md"], "type": "text"}
+{"query": "我的文件应该按什么规则分类保存", "expect": ["2026-03-01-文件保存分类规则.md"], "type": "text"}
+{"query": "Claudian 插件报错了怎么修", "expect": ["2026-03-10-Claudian 插件报错修复总结.md", "2026-03-18-claudian 插件报错修复总结.md"], "type": "text"}
+{"query": "用浏览器自动执行任务的注意事项", "expect": ["2026-03-10-浏览器自动化任务执行经验.md"], "type": "text"}
+{"query": "图片 OCR 后自动保存的规则是什么", "expect": ["2026-03-12-图片 OCR 自动保存规则.md"], "type": "text"}
+{"query": "cron 表达式怎么写", "expect": ["2026-03-15-cron-mastery 使用指南.md"], "type": "text"}
+{"query": "如何给 Obsidian 笔记批量加日期前缀", "expect": ["2026-03-16-批量为笔记添加日期前缀操作经验.md"], "type": "text"}
+{"query": "Claude Code 里怎么引用命令", "expect": ["2026-03-20-Claude Code 引用命令.md"], "type": "text"}
+{"query": "NVIDIA GTC 2026 发布了什么", "expect": ["2026-03-20-NVIDIA GTC 2026 NemoClaw和OpenShell.md"], "type": "text"}
+{"query": "qmd 语义搜索效果怎么样", "expect": ["2026-04-02-qmd 语义搜索测试报告.md"], "type": "text"}
+{"query": "怎么用 Ollama 部署 Qwen3 Embedding 模型", "expect": ["2026-04-15-Ollama-Qwen3-Embedding 部署记录.md"], "type": "text"}
+{"query": "macOS 上怎么配置开机自启的定时任务", "expect": ["2026-04-17-LaunchAgent 任务配置文档.md"], "type": "text"}
+{"query": "Agent Skill 的复盘优化机制是怎么设计的", "expect": ["2026-04-21-Agent-Skill-自我复盘优化机制解析.md"], "type": "text"}
+{"query": "飞书消息流式输出被截断的问题", "expect": ["2026-04-23-飞书渠道 Block Streaming 问题记录.md"], "type": "text"}
+{"query": "个人第二大脑怎么建设", "expect": ["2026-04-30-个人第二大脑建设.md"], "type": "text"}
+{"query": "有哪些值得安装的 AI Agent 技能推荐", "expect": ["Skills 推荐 6 个必装的 AI Agent Skills.md"], "type": "text"}
+{"query": "多设备文件同步用什么工具", "expect": ["同步-Syncthing.md"], "type": "text"}
+{"query": "怎么把旧手机变成监控摄像头", "expect": ["安卓手机转化为网络摄像头.md"], "type": "text"}
+{"query": "Mac 上好用的录屏软件", "expect": ["录屏工具-Himi Recorder - Mac.md"], "type": "text"}
+{"query": "防止 AI 乱改文件的沙箱工具", "expect": ["沙箱-Agent Safehouse.md"], "type": "text"}
+{"query": "Ghostty 终端好不好用", "expect": ["终端-Ghostty 终端使用体验.md"], "type": "text"}
+{"query": "自动收发邮件的 Agent 怎么部署", "expect": ["邮箱AgentMail 部署与配置经验总结.md", "邮箱-AgentMail.md"], "type": "text"}
+{"query": "统计局中标情况表格截图", "expect": ["企业微信截图_17764063453984.png"], "type": "image"}

@@ -1,0 +1,21 @@
+{
+  "name": "jiansuo",
+  "version": "0.5.0",
+  "description": "FingertipR — 多模态知识库检索桌面应用（智能体 MCP 接入）",
+  "main": "dist-electron/main.js",
+  "private": true,
+  "scripts": {
+    "dev": "npm run build:electron && electron .",
+    "build:electron": "tsc -p electron/tsconfig.json",
+    "dist": "npm run build:electron && electron-builder"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.6.0"
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
+  }
+}
