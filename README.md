@@ -33,8 +33,6 @@ Electron 壳 + Python sidecar（FastAPI + sqlite-vec），检索能力同时通�
 | <img src="docs/assets/slides/14-lightweight.png" width="420"><br>**亮点 6/7** · 轻量但皮实 | <img src="docs/assets/slides/15-mcp.png" width="420"><br>**亮点 7/7** · 开放对接（MCP） |
 | <img src="docs/assets/slides/16-faq-1.png" width="420"><br>**FAQ（上）** · 定位、安全、模型升级 | <img src="docs/assets/slides/17-faq-2.png" width="420"><br>**FAQ（下）** · 大规模性能、与 Obsidian 配合 |
 
-> 说明：作品介绍制作于双平台合并与开源之前，其中提及的 licenseOS 授权激活、公司内部授权等表述不适用于本开源版本——本仓库为 MIT 许可，不含任何授权/付费逻辑。
-
 ## 快速开始
 
 ### 使用
